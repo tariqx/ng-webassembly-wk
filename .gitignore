@@ -41,3 +41,15 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# wasm
+*.wasm
+# Rust target directories 
+projects/ng-ai-wasm-lib/src/lib/ai-wasm-rs-lib/target
+projects/ng-ai-wasm-lib/src/lib/ai-wasm-rs-lib/pkg
+projects/ng-ai-wasm-lib/node_modules
+
+# aider
+*.aider*
+
+.env

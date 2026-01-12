@@ -6,5 +6,100 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "ai-assistant-ui": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/ai-assistant-ui",
+      "sourceRoot": "projects/ai-assistant-ui/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@ngx-env/builder:application",
+          "options": {
+            "browser": "projects/ai-assistant-ui/src/main.ts",
+            "tsConfig": "projects/ai-assistant-ui/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/ai-assistant-ui/public"
+              },
+              {
+                "glob": "**/*.wasm",
+                "input": "projects/ng-ai-wasm-lib/src/lib/ai-wasm-rs-lib/pkg"
+              }
+            ],
+            "styles": [
+              "projects/ai-assistant-ui/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@ngx-env/builder:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "ai-assistant-ui:build:production"
+            },
+            "development": {
+              "buildTarget": "ai-assistant-ui:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {}
+        },
+        "test": {
+          "builder": "@ngx-env/builder:unit-test",
+          "options": {}
+        }
+      }
+    },
+    "ng-ai-wasm-lib": {
+      "projectType": "library",
+      "root": "projects/ng-ai-wasm-lib",
+      "sourceRoot": "projects/ng-ai-wasm-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ng-ai-wasm-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ng-ai-wasm-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ng-ai-wasm-lib/tsconfig.spec.json"
+          }
+        }
+      }
+    }
   }
 }

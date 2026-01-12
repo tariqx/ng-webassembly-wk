@@ -7,13 +7,22 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "paths": {
+      "ng-ai-wasm-lib": [
+        "./dist/ng-ai-wasm-lib",
+        "./projects/ng-ai-wasm-lib/src/public-api.ts"
+      ]
+    },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "types": [
+      "node"
+    ]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -21,5 +30,19 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/ai-assistant-ui/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/ai-assistant-ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ng-ai-wasm-lib/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ng-ai-wasm-lib/tsconfig.spec.json"
+    }
+  ]
 }
